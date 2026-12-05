@@ -68,12 +68,212 @@
   @media (max-width: 640px) {
     .genres, .fields, .mixer { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* ---------- 직접 만들기 ---------- */
+  .tabs { display: flex; gap: 4px; margin: 14px 0 18px; border-bottom: 1px solid var(--line); }
+  .tabs button { font: inherit; font-weight: 600; padding: 10px 14px; border: 0; background: none; color: var(--muted);
+                 border-bottom: 2px solid transparent; margin-bottom: -1px; cursor: pointer; }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); }
+  .transport { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+               background: var(--bg); padding: 10px 0; margin-bottom: 6px; }
+  .transport .sep { flex: 1; }
+  .btn.sm { padding: 7px 11px; font-size: 13px; border-radius: 8px; }
+  .filebtn { display: inline-flex; flex-direction: row; font-size: 15px; color: var(--ink); }
+  .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .seg button { font: inherit; font-size: 13px; padding: 7px 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--panel); }
+  label.inline { flex-direction: row; align-items: center; gap: 6px; color: var(--muted); }
+  .check.inline { margin: 0; color: var(--ink); font-size: 13px; }
+  h2.first { margin-top: 0; }
+  .muted { color: var(--muted); font-weight: 500; font-size: 13px; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .row .gap { width: 12px; }
+  .row input[type="range"] { width: 140px; }
+  .row output { min-width: 34px; color: var(--ink); font-variant-numeric: tabular-nums; }
+  select.sm, .part-head select, .row select { padding: 6px 8px; font-size: 13px; }
+  .bars { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; }
+  .bar { flex: none; min-width: 60px; padding: 6px 9px; border: 1px solid var(--line); border-radius: 8px; background: transparent;
+         color: var(--ink); font: inherit; font-size: 13px; text-align: left; cursor: pointer; }
+  .bar b { display: block; font-size: 11px; color: var(--muted); font-weight: 500; }
+  .bar span { font-weight: 600; white-space: nowrap; }
+  .bar.has b::after { content: " •"; color: var(--accent); }
+  .bar[aria-current="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+  .bar.playing { background: color-mix(in srgb, var(--accent) 16%, transparent); }
+  .part-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .part-head h3 { margin: 0 auto 0 0; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+  .part-head h3 i { width: 10px; height: 10px; border-radius: 3px; display: inline-block; }
+  .hint { font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+  .dg, .steps { display: grid; grid-template-columns: 62px repeat(16, minmax(0, 1fr)); gap: 3px; }
+  .dg { touch-action: none; user-select: none; -webkit-user-select: none; }
+  .steps { font-size: 10px; color: var(--muted); margin-bottom: 4px; }
+  .steps span { text-align: center; }
+  .dg .ln { font: inherit; font-size: 12px; color: var(--ink); background: none; border: 0; text-align: left; padding: 0 2px;
+            cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dg .c { height: 28px; border-radius: 4px; background: var(--bg); border: 1px solid var(--line); padding: 0; cursor: pointer; }
+  .dg .c.b { background: color-mix(in srgb, var(--line) 60%, var(--bg)); }
+  .dg .c.on { background: var(--lc); border-color: var(--lc); }
+  .dg .c.soft { background: color-mix(in srgb, var(--lc) 38%, var(--bg)); border-color: var(--lc); }
+  .dg .c.now { outline: 2px solid var(--ink); outline-offset: -2px; }
+  .chordbtns { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chordbtns button { font: inherit; font-size: 14px; font-weight: 600; padding: 8px 10px; min-width: 62px; border: 1px solid var(--line);
+                      border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
+  .chordbtns button small { display: block; font-size: 11px; font-weight: 500; color: var(--muted); }
+  .chordbtns button[aria-pressed="true"] { border-color: var(--chords); box-shadow: inset 0 0 0 1px var(--chords);
+                                           background: color-mix(in srgb, var(--chords) 12%, transparent); }
+  .pr { --rh: 18px; display: grid; grid-template-columns: 44px minmax(0, 1fr); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+  .pr-keys div { height: var(--rh); font-size: 10px; line-height: var(--rh); padding-left: 6px; color: var(--muted); white-space: nowrap; }
+  .pr-keys .rt { color: var(--ink); font-weight: 700; }
+  .pr-keys .ct::after { content: " •"; color: var(--chords); }
+  .pr-grid { position: relative; touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair;
+             background-image: linear-gradient(to right, var(--muted) 1px, transparent 1px),
+                               linear-gradient(to right, var(--line) 1px, transparent 1px);
+             background-size: 25% 100%, 6.25% 100%; }
+  .pr-grid .r { height: var(--rh); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  .pr-grid .r.off { background: color-mix(in srgb, var(--line) 45%, transparent); }
+  .pr-grid .r.rt { background: color-mix(in srgb, var(--nc) 12%, transparent); }
+  .note { position: absolute; height: calc(var(--rh) - 2px); background: var(--nc); border-radius: 3px; cursor: grab;
+          color: #fff; font-size: 10px; line-height: calc(var(--rh) - 2px); padding-left: 3px; overflow: hidden; white-space: nowrap; }
+  .note::after { content: ""; position: absolute; right: 0; top: 0; bottom: 0; width: 6px; background: rgba(255,255,255,.35); cursor: ew-resize; }
+  .note.cont { border-top-left-radius: 0; border-bottom-left-radius: 0; opacity: .75; }
+  .ph { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--ink); pointer-events: none; }
+  @media (max-width: 640px) {
+    .dg, .steps { grid-template-columns: 48px repeat(16, minmax(0, 1fr)); gap: 2px; }
+    .dg .c { height: 26px; border-radius: 3px; }
+    .dg .ln { font-size: 11px; }
+    .transport .sep { display: none; }
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Beatmaker</h1>
-  <p class="sub">장르를 고르고 <b>비트 만들기</b>를 누르세요. 설치 없이 브라우저에서 바로 만들고, 듣고, 저장합니다.</p>
+  <nav class="tabs" role="tablist" aria-label="만드는 방식">
+    <button role="tab" id="tabC" aria-selected="true">직접 만들기</button>
+    <button role="tab" id="tabG" aria-selected="false">자동 생성</button>
+  </nav>
+
+  <div id="paneC">
+  <p class="sub">드럼 칸을 찍고, 마디마다 코드를 고르고, 베이스와 멜로디 음을 그려서 처음부터 직접 만드세요. 작업은 이 브라우저에 자동 저장돼요.</p>
+  <div class="transport">
+    <button class="btn primary" id="cPlay">▶ 재생</button>
+    <div class="seg" id="cLoop" role="group" aria-label="반복 범위">
+      <button data-v="all" aria-pressed="true">전체 반복</button><button data-v="bar" aria-pressed="false">이 마디만</button>
+    </div>
+    <label class="check inline"><input type="checkbox" id="cFollow"> 재생 위치 따라가기</label>
+    <span class="sep"></span>
+    <button class="btn sm" id="cUndo" title="Ctrl+Z" disabled>↶ 되돌리기</button>
+    <button class="btn sm" id="cRedo" title="Ctrl+Shift+Z" disabled>↷ 다시 하기</button>
+  </div>
+
+  <section class="panel">
+    <h2 class="first">곡 설정</h2>
+    <div class="fields">
+      <label>BPM <input id="cBpm" type="number" min="40" max="220"></label>
+      <label>마디 수 <input id="cBars" type="number" min="1" max="64"></label>
+      <label>키 <select id="cKey"></select></label>
+      <label>스케일 <select id="cScale"></select></label>
+    </div>
+    <div class="row">
+      <span>스윙</span><input id="cSwing" type="range" min="0" max="60" step="1" aria-label="스윙"><output id="cSwingOut"></output>
+      <span class="gap"></span>
+      <span>조옮김</span><button class="btn sm" id="cTrDown">−1</button><button class="btn sm" id="cTrUp">+1</button>
+      <span class="gap"></span>
+      <label class="check inline"><input type="checkbox" id="cScaleOnly" checked> 피아노롤에 스케일 음만 보기</label>
+    </div>
+    <h2>사운드</h2>
+    <div class="fields">
+      <label>드럼 킷 <select id="cKit"></select></label>
+      <label>베이스 <select id="cBassInst"></select></label>
+      <label>코드 악기 <select id="cChordInst"></select></label>
+      <label>멜로디 악기 <select id="cMelInst"></select></label>
+    </div>
+    <div class="reverb">리버브(공간감) <input id="cReverb" type="range" min="0" max="100" step="1"><output id="cReverbOut"></output></div>
+    <div class="actions">
+      <button class="btn" id="cWav">WAV 저장</button>
+      <button class="btn" id="cMid">MIDI 저장</button>
+      <button class="btn" id="cSave">프로젝트 저장</button>
+      <label class="btn filebtn">프로젝트 열기<input type="file" id="cOpen" accept=".json,application/json" hidden></label>
+      <button class="btn" id="cNew">새로 만들기</button>
+    </div>
+    <div class="status" id="cStatus"></div>
+  </section>
+
+  <section class="panel">
+    <div class="part-head">
+      <h3>마디 <span class="muted" id="cBarNo"></span></h3>
+      <select id="cTarget" aria-label="대상 파트">
+        <option value="all">전체 파트</option><option value="drums">드럼만</option><option value="chords">코드만</option>
+        <option value="bass">베이스만</option><option value="melody">멜로디만</option>
+      </select>
+      <button class="btn sm" id="cCopy">복사</button>
+      <button class="btn sm" id="cPaste" disabled>붙여넣기</button>
+      <button class="btn sm" id="cClear">비우기</button>
+      <button class="btn sm" id="cFillAll">모든 마디에 복사</button>
+    </div>
+    <div class="bars" id="cBarStrip"></div>
+    <p class="hint">마디를 눌러 고를 곳을 정해요. 아래 드럼·코드·베이스·멜로디 편집기는 고른 마디를 보여 줘요.</p>
+  </section>
+
+  <section class="panel">
+    <div class="part-head">
+      <h3><i style="background:var(--kick)"></i>드럼</h3>
+      <div class="seg" id="cBrush" role="group" aria-label="찍는 세기">
+        <button data-v="2" aria-pressed="true">강하게</button><button data-v="1" aria-pressed="false">약하게</button>
+      </div>
+      <select id="cDrumPreset" aria-label="이 마디에 패턴 넣기"></select>
+    </div>
+    <div id="cDrums"></div>
+    <p class="hint">칸을 누르거나 끌어서 찍어요. 찍힌 칸을 다시 누르면 지워져요. 악기 이름을 누르면 소리를 들어 볼 수 있어요.</p>
+  </section>
+
+  <section class="panel">
+    <div class="part-head">
+      <h3><i style="background:var(--chords)"></i>코드 <span class="muted" id="cChordNow"></span></h3>
+      <label class="check inline"><input type="checkbox" id="cSev"> 7th 코드</label>
+      <label class="check inline"><input type="checkbox" id="cAdvance" checked> 고르면 다음 마디로</label>
+    </div>
+    <div class="chordbtns" id="cChordBtns"></div>
+    <div class="row">
+      <span>직접 고르기</span><select id="cRoot" aria-label="근음"></select><select id="cType" aria-label="코드 종류"></select>
+      <button class="btn sm" id="cSetChord">이 마디에 넣기</button>
+    </div>
+    <div class="row">
+      <span>진행 한 번에 넣기</span><select id="cPreset" aria-label="자주 쓰는 진행"></select>
+      <span class="gap"></span>
+      <span>연주 방식</span><select id="cChordStyle" aria-label="코드 연주 방식"></select>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="part-head">
+      <h3><i style="background:var(--bass)"></i>베이스</h3>
+      <label class="inline">새 음 길이 <select id="len-bass"></select></label>
+      <select id="cBassFill" aria-label="베이스 자동 채우기">
+        <option value="">코드 따라 자동 채우기…</option><option value="kick">킥 리듬 따라가기</option>
+        <option value="long">마디마다 길게</option><option value="off">8분 엇박</option><option value="eighth">8분 연타</option>
+      </select>
+    </div>
+    <div class="pr" id="roll-bass" style="--nc:var(--bass)"><div class="pr-keys" id="keys-bass"></div><div class="pr-grid" id="grid-bass"></div></div>
+  </section>
+
+  <section class="panel">
+    <div class="part-head">
+      <h3><i style="background:var(--melody)"></i>멜로디</h3>
+      <label class="inline">새 음 길이 <select id="len-melody"></select></label>
+    </div>
+    <div class="pr" id="roll-melody" style="--nc:var(--melody)"><div class="pr-keys" id="keys-melody"></div><div class="pr-grid" id="grid-melody"></div></div>
+    <p class="hint">빈 곳을 누르면 음이 생기고, 누른 채 오른쪽으로 끌면 길어져요. 음을 끌면 옮겨지고, 오른쪽 끝을 끌면 길이가 바뀌어요.
+      음을 한 번 누르면(또는 우클릭) 지워져요. 음 이름 옆 점(•)은 이 마디 코드의 구성음이에요.</p>
+  </section>
+
+  <section class="panel">
+    <h2 class="first">믹서</h2>
+    <div class="mixer" id="cMixer"></div>
+  </section>
+  </div>
+
+  <div id="paneG" hidden>
+  <p class="sub">장르를 고르고 <b>비트 만들기</b>를 누르세요. 마음에 들면 <b>직접 만들기로 가져오기</b>로 옮겨서 고칠 수 있어요.</p>
 
   <section class="panel">
     <div class="genres" id="genres"></div>
@@ -99,6 +299,7 @@
       <button class="btn" id="play" disabled>▶ 재생</button>
       <button class="btn" id="wav" disabled>WAV 저장</button>
       <button class="btn" id="mid" disabled>MIDI 저장</button>
+      <button class="btn" id="toCompose" disabled>직접 만들기로 가져오기</button>
     </div>
     <div class="status" id="status"></div>
   </section>
@@ -116,6 +317,7 @@
       <span><i style="background:var(--melody)"></i>멜로디</span>
     </div>
   </section>
+  </div>
 </main>
 
 <script>
@@ -124,6 +326,7 @@ const NOTE_NAMES = ["C", "Db", "D", "Eb", "E", "F", "F#", "G", "Ab", "A", "Bb", 
 const CHORD_TYPES = {
   min: [0, 3, 7], maj: [0, 4, 7], m7: [0, 3, 7, 10], maj7: [0, 4, 7, 11],
   "7": [0, 4, 7, 10], m9: [0, 3, 7, 10, 14], maj9: [0, 4, 7, 11, 14],
+  dim: [0, 3, 6], m7b5: [0, 3, 6, 10], sus2: [0, 2, 7], sus4: [0, 5, 7],
 };
 const MINOR_PENTATONIC = [0, 3, 5, 7, 10];
 const chordLabel = (key, off, t) => NOTE_NAMES[(key + off) % 12] + (t === "maj" ? "" : t === "min" ? "m" : t);
@@ -359,7 +562,7 @@ function generate({ genre, bpm, bars, key, seed, melody }) {
    비트의 리듬은 그대로 두고 소리를 고를 때만 적용하므로, 악기를 바꿔도 같은 비트가 유지된다. */
 function bassPart(beat, inst) {
   const notes = beat.notes.filter(n => n.track === "bass").map(n => ({ ...n }));
-  if (inst === "808glide") {
+  if (inst === "808glide" && !beat.custom) {   // 직접 만든 곡은 사용자가 정한 음높이를 그대로 둔다
     const rng = makeRng(beat.seed + 5);
     notes.forEach((n, i) => {
       if (i === 0 || n.dur > 1.2) return;
@@ -701,6 +904,7 @@ function render(beat, snd) {
   }
   const scale = 0.9 / peak;
   for (const arr of [d, b, c, m]) for (let i = 0; i < len; i++) arr[i] *= scale;
+  stems.norm = scale;
   return stems;
 }
 
@@ -913,12 +1117,53 @@ function drawRoll(playhead) {
   if (playhead >= 0) { g.fillStyle = cssVar("--ink"); g.fillRect(x(playhead), 0, 2, h); }
 }
 
-function download(blob, name) {
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+/* 파일 저장. 파일을 직접 열었을 때는 바로 내려받고, claude.ai 페이지 안에서는 그 페이지의 저장 기능을 쓴다.
+   그 기능은 .wav/.mid를 받지 않으므로 .zip 하나에 넣어서 저장한다. */
+const CRC_T = (() => {
+  const t = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
+  return t;
+})();
+async function zipOne(name, blob) {
+  const d = new Uint8Array(await blob.arrayBuffer()), fn = new TextEncoder().encode(name);
+  let crc = 0xFFFFFFFF;
+  for (let i = 0; i < d.length; i++) crc = CRC_T[(crc ^ d[i]) & 255] ^ (crc >>> 8);
+  crc = (crc ^ 0xFFFFFFFF) >>> 0;
+  const L = new DataView(new ArrayBuffer(30)), C = new DataView(new ArrayBuffer(46)), E = new DataView(new ArrayBuffer(22));
+  L.setUint32(0, 0x04034b50, true); L.setUint16(4, 20, true); L.setUint16(6, 0x0800, true); L.setUint16(12, 0x21, true);
+  L.setUint32(14, crc, true); L.setUint32(18, d.length, true); L.setUint32(22, d.length, true); L.setUint16(26, fn.length, true);
+  C.setUint32(0, 0x02014b50, true); C.setUint16(4, 20, true); C.setUint16(6, 20, true); C.setUint16(8, 0x0800, true); C.setUint16(14, 0x21, true);
+  C.setUint32(16, crc, true); C.setUint32(20, d.length, true); C.setUint32(24, d.length, true); C.setUint16(28, fn.length, true);
+  E.setUint32(0, 0x06054b50, true); E.setUint16(8, 1, true); E.setUint16(10, 1, true);
+  E.setUint32(12, 46 + fn.length, true); E.setUint32(16, 30 + fn.length + d.length, true);
+  return new Blob([L, fn, d, C, fn, E], { type: "application/zip" });
+}
+const SAVE_OK = new Set(["json", "zip", "txt", "csv", "mp3"]);
+async function saveFile(blob, name, statusEl) {
+  const say = msg => { statusEl.textContent = msg; };
+  if (!(window.claude && window.claude.use)) {   // 파일을 브라우저로 직접 연 경우
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = name;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    return say(`저장했어요: ${name}`);
+  }
+  let ns = null;
+  try { ns = await window.claude.use("downloads"); } catch (e) { ns = null; }
+  if (!ns) return say("이 화면에서는 파일을 저장할 수 없어요. index.html을 브라우저로 직접 열면 저장돼요.");
+  const ext = name.split(".").pop().toLowerCase(), zipped = !SAVE_OK.has(ext);
+  const fname = zipped ? name.replace(/\.[^.]+$/, "") + ".zip" : name;
+  try {
+    await ns.save({ filename: fname, data: zipped ? await zipOne(name, blob) : blob });
+    say(zipped ? `저장했어요: ${fname} (압축을 풀면 ${name}이 나와요)` : `저장했어요: ${fname}`);
+  } catch (err) {
+    const code = err && err.code;
+    say(code === "declined" ? "저장을 취소했어요."
+      : code === "rate_limited" ? "저장 창이 이미 열려 있어요. 잠시 후 다시 눌러 주세요."
+      : code === "host_unavailable" ? "이 앱에서는 저장할 수 없어요. 브라우저나 컴퓨터에서 열어 주세요."
+      : "저장하지 못했어요. index.html을 브라우저로 직접 열면 저장돼요.");
+  }
 }
 
 function showInfo(ms) {
@@ -968,16 +1213,17 @@ function onGenerate() {
     snd = currentSound();
     stems = render(beat, snd);
     $("result").hidden = false;
-    ["play", "wav", "mid"].forEach(id => $(id).disabled = false);
+    ["play", "wav", "mid", "toCompose"].forEach(id => $(id).disabled = false);
   });
 }
 
 buildUI();
 $("generate").onclick = onGenerate;
-$("play").onclick = play;
-$("wav").onclick = () => download(toWav(mixdown(stems, effectiveGains())), `${beat.genre}_${beat.seed}.wav`);
-$("mid").onclick = () => download(toMidi(beat, snd, `${beat.genre}_${beat.seed}`), `${beat.genre}_${beat.seed}.mid`);
+$("play").onclick = () => { cStop(); play(); };
+$("wav").onclick = () => saveFile(toWav(mixdown(stems, effectiveGains())), `${beat.genre}_${beat.seed}.wav`, $("status"));
+$("mid").onclick = () => saveFile(toMidi(beat, snd, `${beat.genre}_${beat.seed}`), `${beat.genre}_${beat.seed}.mid`, $("status"));
 window.addEventListener("resize", () => drawRoll(-1));
 </script>
+<script src="compose.js"></script>
 </body>
 </html>
