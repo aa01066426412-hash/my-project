@@ -488,7 +488,7 @@ function genChords(cfg, rng, bars, key, prog) {
     const [off, t] = prog[bar % prog.length];
     const pitches = chordNotes(key, off, t), start = bar * 4;
     if (cfg.chordStyle === "strum")
-      pitches.forEach((p, i) => notes.push(note("chords", start + i * 0.03 + humanize(rng, 0.01), 3.8, p, vel(rng, 62))));
+      pitches.forEach((p, i) => notes.push(note("chords", Math.max(0, start + i * 0.03 + humanize(rng, 0.01)), 3.8, p, vel(rng, 62))));
     else if (cfg.chordStyle === "hold")
       pitches.forEach(p => notes.push(note("chords", start, 3.9, p, vel(rng, 64, 4))));
     else if (cfg.chordStyle === "pad")
@@ -541,7 +541,7 @@ function genMelody(cfg, rng, bars, key) {
       if (variation && rng.random() < 0.3) i = Math.max(0, Math.min(scale.length - 1, i + rng.choice([-1, 1])));
       const start = phrase * 4 + t;
       if (start >= bars * 4) continue;
-      notes.push(note("melody", start + humanize(rng, cfg.humanize), len * 0.95, scale[i], vel(rng, 80, 10)));
+      notes.push(note("melody", Math.max(0, start + humanize(rng, cfg.humanize)), len * 0.95, scale[i], vel(rng, 80, 10)));
     }
   }
   return notes;
@@ -950,7 +950,7 @@ function toMidi(beat, snd, title) {
     if (!ns.length) continue;
     const ev = [];
     for (const n of ns) {
-      const on = Math.round(n.start * TPB), off = Math.max(on + 1, Math.round((n.start + n.dur) * TPB));
+      const on = Math.max(0, Math.round(n.start * TPB)), off = Math.max(on + 1, Math.round((n.start + n.dur) * TPB));
       ev.push([on, 1, [0x90 | ch, n.pitch, n.vel]], [off, 0, [0x80 | ch, n.pitch, 0]]);
     }
     ev.sort((a, b) => a[0] - b[0] || a[1] - b[1]);

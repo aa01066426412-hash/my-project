@@ -168,7 +168,7 @@ def _chords(cfg, rng, bars, key, prog):
         start = bar * 4
         if style == "strum":  # 로파이: 살짝 흩뿌리듯 누르고 한 마디 유지
             for i, p in enumerate(pitches):
-                notes.append(Note("chords", start + i * 0.03 + _humanize(rng, 0.01), 3.8, p, _vel(rng, 62)))
+                notes.append(Note("chords", max(0.0, start + i * 0.03 + _humanize(rng, 0.01)), 3.8, p, _vel(rng, 62)))
         elif style == "hold":
             for p in pitches:
                 notes.append(Note("chords", start, 3.9, p, _vel(rng, 64, 4)))
@@ -232,7 +232,7 @@ def _melody(cfg, rng, bars, key, prog):
             start = phrase * 4 + t
             if start >= bars * 4:
                 continue
-            notes.append(Note("melody", start + _humanize(rng, cfg["humanize"]), length * 0.95,
+            notes.append(Note("melody", max(0.0, start + _humanize(rng, cfg["humanize"])), length * 0.95,
                               scale[i], _vel(rng, 80, 10)))
     return notes
 

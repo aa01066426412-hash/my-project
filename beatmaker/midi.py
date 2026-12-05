@@ -15,6 +15,8 @@ TRACKS = {
 
 def _vlq(value):
     """MIDI 가변 길이 숫자."""
+    if value < 0:
+        raise ValueError(f"MIDI 시간 값은 음수일 수 없습니다: {value}")
     out = [value & 0x7F]
     value >>= 7
     while value:
@@ -43,7 +45,7 @@ def _note_track(track, notes):
     ch = info["channel"]
     events = []  # (tick, 순서, 바이트) — 같은 시점이면 note off(0)를 note on(1)보다 먼저
     for n in notes:
-        on = round(n.start * TICKS_PER_BEAT)
+        on = max(0, round(n.start * TICKS_PER_BEAT))   # 박자보다 살짝 앞선 음은 0에 맞춘다
         off = max(on + 1, round((n.start + n.dur) * TICKS_PER_BEAT))
         events.append((on, 1, bytes([0x90 | ch, n.pitch, n.vel])))
         events.append((off, 0, bytes([0x80 | ch, n.pitch, 0])))
