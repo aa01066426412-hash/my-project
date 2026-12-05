@@ -452,6 +452,7 @@ function cPlay() {
   schedule();
   live.timer = setInterval(schedule, 25);
   $("cPlay").textContent = "■ 정지";
+  document.body.classList.add("playing");
   cTick();
 }
 function cStop() {
@@ -462,6 +463,7 @@ function cStop() {
   for (const s of live.srcs) { try { s.stop(); } catch (e) { /* 이미 끝남 */ } }
   live.srcs.clear();
   $("cPlay").textContent = "▶ 재생";
+  document.body.classList.remove("playing");
   showHead(-1, -1, 0);
 }
 function cTick() {
@@ -676,7 +678,7 @@ function trackHtml(t, i) {
       <label class="inline">새 음 <select data-act="len" aria-label="새 음 길이">${NOTE_LENS.map(([v, l]) => `<option value="${v}"${v === len ? " selected" : ""}>${l}</option>`).join("")}</select></label>
       ${fam === "b" ? `<select data-act="fill" aria-label="코드 따라 자동 채우기"><option value="">코드 따라 자동 채우기…</option><option value="kick">킥 리듬 따라가기</option><option value="long">마디마다 길게</option><option value="off">8분 엇박</option><option value="eighth">8분 연타</option></select>` : ""}`;
   }
-  return `<section class="panel trk" id="trk-${t.id}" data-t="${t.id}">
+  return `<section class="panel trk" id="trk-${t.id}" data-t="${t.id}" style="--tc:var(${trackColor(t)})">
     <div class="part-head">
       <button class="fold" data-act="fold" aria-expanded="${!closed}" title="접기/펴기">${closed ? "▸" : "▾"}</button>
       <i class="dot" style="background:var(${trackColor(t)})"></i>
